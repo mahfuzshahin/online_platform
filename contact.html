@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Learning Platform</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for a smooth experience */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .content-area {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .content-area.open {
+            max-height: 2000px; /* Increased for potentially long content */
+            opacity: 1;
+        }
+        .icon-rotate {
+            transition: transform 0.3s ease-in-out;
+        }
+        .open .icon-rotate {
+            transform: rotate(180deg);
+        }
+        /* Page transition styles */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="nav-link text-2xl font-bold text-indigo-600" data-page="courses">LearnHub</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 transition" data-page="courses">Home</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 transition" data-page="courses">Courses</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 transition" data-page="about">About</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 transition" data-page="contact">Contact</a>
+            </div>
+             <div class="flex items-center space-x-4">
+                 <a href="#" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Sign Up</a>
+                 <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-indigo-600 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+         <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#" class="nav-link block py-2 text-gray-600 hover:text-indigo-600" data-page="courses">Home</a>
+            <a href="#" class="nav-link block py-2 text-gray-600 hover:text-indigo-600" data-page="courses">Courses</a>
+            <a href="#" class="nav-link block py-2 text-gray-600 hover:text-indigo-600" data-page="about">About</a>
+            <a href="#" class="nav-link block py-2 text-gray-600 hover:text-indigo-600" data-page="contact">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Page 1: Courses List -->
+        <div id="page-courses" class="page active">
+            <!-- Hero Section -->
+            <section id="hero" class="hero-gradient text-white rounded-2xl p-8 md:p-12 mb-16 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-center md:text-left mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">Your Gateway to Knowledge</h1>
+                    <p class="text-lg text-indigo-100 mb-6 max-w-xl">Master in-demand skills with our project-based courses and expert-led instruction.</p>
+                    <a href="#courses" class="bg-white text-indigo-600 font-bold py-3 px-6 rounded-lg hover:bg-indigo-50 transition-transform transform hover:scale-105 inline-block">Explore Courses</a>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                     <img src="https://placehold.co/400x300/FFFFFF/667EEA?text=Learn+%26+Grow" alt="Learning Illustration" class="rounded-lg shadow-2xl" onerror="this.onerror=null;this.src='https://placehold.co/400x300/FFFFFF/667EEA?text=Image+Not+Found';">
+                </div>
+            </section>
+
+            <!-- Featured Course Section -->
+            <section id="featured-course" class="mb-16">
+                 <h2 class="text-3xl font-bold text-center mb-10">Featured Course</h2>
+                 <!-- Featured course content will be dynamically inserted here -->
+            </section>
+
+            <section id="courses">
+                <h2 class="text-3xl font-bold text-center mb-10">All Courses</h2>
+                <div id="course-card-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course cards will be dynamically inserted here -->
+                </div>
+                <!-- View All Courses Button -->
+                <div class="text-center mt-12">
+                    <a href="#" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-indigo-700 transition-transform transform hover:scale-105 inline-block">
+                        View All Courses
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Page 2: Course Details -->
+        <div id="page-course-detail" class="page">
+            <!-- Course detail content will be dynamically inserted here -->
+        </div>
+
+        <!-- Page 3: About Page -->
+        <div id="page-about" class="page">
+            <section class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div class="flex flex-col md:flex-row items-center md:items-start text-center md:text-left">
+                    <img src="https://placehold.co/200x200/667EEA/FFFFFF?text=Dr.+Doe" alt="Professor Jane Doe" class="w-48 h-48 rounded-full shadow-lg mb-6 md:mb-0 md:mr-10 flex-shrink-0">
+                    <div class="flex-grow">
+                        <h1 class="text-4xl font-bold text-gray-900">Professor Jane Doe</h1>
+                        <p class="text-indigo-600 font-semibold text-lg mt-1">Ph.D. in Computer Science, Specializing in Machine Learning & Human-Computer Interaction</p>
+                        <p class="text-gray-600 mt-4 text-lg">
+                            A passion for demystifying complex topics and empowering the next generation of innovators.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-12 border-t border-gray-200 pt-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">About Me</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        With over 15 years of experience in both academia and the tech industry, I have dedicated my career to the study of **explainable AI (XAI) and its application in educational software**. I earned my Ph.D. from Stanford University and have published numerous papers in leading academic journals, including a notable publication in the **'Journal of Machine Learning Research'** on adaptive learning systems. Before returning to academia, I spent five years as a **Senior Research Scientist at Google AI**, where I led a team developing personalized learning algorithms.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        I believe that learning should be an engaging and interactive journey. My teaching philosophy is centered around project-based learning, where students can build tangible skills and see the immediate impact of their work. For example, in my web development course, students don't just learn theory; they build and deploy a complete, real-world application from scratch. This platform, LearnHub, is the culmination of that belief—a place where anyone can come to learn, grow, and achieve their professional goals.
+                    </p>
+                </div>
+
+                <div class="mt-10 border-t border-gray-200 pt-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Key Achievements & Publications</h2>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-award text-indigo-500 mt-1 mr-3"></i>
+                            <span>Recipient of the 2023 'Innovations in Education' Award.</span>
+                        </li>
+                        <li class="flex items-start">
+                             <i class="fas fa-microphone-alt text-indigo-500 mt-1 mr-3"></i>
+                            <span>Keynote speaker at the International Conference on Educational Technology (ICET) 2024.</span>
+                        </li>
+                        <li class="flex items-start">
+                             <i class="fas fa-book-open text-indigo-500 mt-1 mr-3"></i>
+                            <span>Doe, J. (2022). 'Adaptive Learning Pathways: A Framework for Personalized Education.' <em>Journal of Machine Learning Research</em>, 23(1), 1-25.</span>
+                        </li>
+                         <li class="flex items-start">
+                             <i class="fas fa-code-branch text-indigo-500 mt-1 mr-3"></i>
+                            <span>Lead developer of the open-source 'EduKit' library, used by thousands of developers.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="mt-10 border-t border-gray-200 pt-8 bg-indigo-50 rounded-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">My Mission</h3>
+                    <p class="text-gray-700">
+                        To provide accessible, high-quality education that not only teaches the 'how' but also inspires the 'why'. I aim to foster a community of curious, confident, and capable lifelong learners.
+                    </p>
+                </div>
+                <div class="mt-10 text-center">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Connect With Me</h3>
+                    <div class="flex justify-center space-x-6">
+                        <a href="#" class="text-gray-500 hover:text-indigo-600 transition"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600 transition"><i class="fab fa-linkedin-in fa-2x"></i></a>
+                        <a href="#" class="text-gray-500 hover:text-indigo-600 transition"><i class="fas fa-globe fa-2x"></i></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Page 4: Contact Page -->
+        <div id="page-contact" class="page">
+            <section class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Get In Touch</h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Have a question, a suggestion, or just want to say hello? I'd love to hear from you.</p>
+            </section>
+            <section class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="flex flex-col md:flex-row">
+                    <!-- Contact Form -->
+                    <div class="w-full md:w-3/5 p-8 md:p-10">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Send a Message</h2>
+                        <form id="contact-form">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                    <input type="text" id="name" name="name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" required>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                    <input type="email" id="email" name="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" required>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+                                <input type="text" id="subject" name="subject" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                                <textarea id="message" name="message" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500" required></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-transform transform hover:scale-105">
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+                        <div id="form-response" class="hidden mt-4 text-center p-3 rounded-lg"></div>
+                    </div>
+                    <!-- Contact Info & Map -->
+                    <div class="w-full md:w-2/5 bg-indigo-50 p-8 md:p-10">
+                         <h2 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h2>
+                         <div class="space-y-6 text-gray-700">
+                             <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-indigo-600 text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <h3 class="font-semibold">Location</h3>
+                                    <p>Ashulia, Dhaka Division, Bangladesh</p>
+                                </div>
+                             </div>
+                             <div class="flex items-start">
+                                <i class="fas fa-envelope text-indigo-600 text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <h3 class="font-semibold">Email</h3>
+                                    <a href="mailto:professor.doe@learnhub.com" class="hover:text-indigo-700">professor.doe@learnhub.com</a>
+                                </div>
+                             </div>
+                             <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-indigo-600 text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <h3 class="font-semibold">Phone</h3>
+                                    <p>(123) 456-7890</p>
+                                </div>
+                             </div>
+                         </div>
+                         <div class="mt-8 rounded-lg overflow-hidden shadow-md">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58356.57482937071!2d90.3015847486328!3d23.89999999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c21f8a7037ed%3A0x265404933530744!2sAshulia!5e0!3m2!1sen!2sbd!4v1724675841000!5m2!1sen!2sbd" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                         </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2024 LearnHub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Data for Courses ---
+            const coursesData = [
+                {
+                    id: 1,
+                    title: 'Modern Web Development Bootcamp',
+                    short_description: 'From fundamentals to advanced full-stack development.',
+                    long_description: 'This comprehensive bootcamp covers everything you need to become a full-stack web developer. You will learn the latest technologies including HTML5, CSS3, JavaScript, React, Node.js, and more.',
+                    color: 'indigo',
+                    icon: 'fa-code',
+                    imageUrl: 'https://placehold.co/600x400/667EEA/FFFFFF?text=Web+Dev',
+                    level: 'Beginner to Advanced',
+                    isFeatured: true,
+                    modules: [
+                        {
+                            title: 'Module 1: HTML5 & CSS3 Essentials',
+                            subTopics: [
+                                { title: '1.1 - Introduction to Web Structure', content: "This section covers the basic syntax of HTML, semantic elements, and how to structure a webpage for accessibility and SEO. We'll build a simple personal portfolio page from scratch." },
+                                { title: '1.2 - Advanced CSS & Responsive Design', content: 'Learn about Flexbox, Grid, and media queries to create layouts that adapt beautifully to any screen size, from mobile phones to desktops. We will also cover CSS variables and transitions.' }
+                            ]
+                        },
+                        {
+                            title: 'Module 2: JavaScript Fundamentals',
+                            subTopics: [
+                                { title: '2.1 - Core Concepts and DOM Manipulation', content: 'Understand variables, data types, functions, and control flow. Learn how to interact with the Document Object Model (DOM) to make your web pages dynamic and interactive.' },
+                                { title: '2.2 - Asynchronous JavaScript (AJAX)', content: 'Explore how to fetch data from APIs using Promises and async/await to build modern, data-driven web applications.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: 'Data Science with Python',
+                    short_description: 'Analyze data, create visualizations, and build machine learning models.',
+                    long_description: 'Dive into the world of data science using Python. This course will take you through the entire data science pipeline, from data cleaning and analysis with Pandas to creating stunning visualizations with Matplotlib and Seaborn, and finally, building predictive models with Scikit-learn.',
+                    color: 'teal',
+                    icon: 'fa-chart-simple',
+                    imageUrl: 'https://placehold.co/600x400/4FD1C5/FFFFFF?text=Data+Science',
+                    level: 'Intermediate',
+                    isFeatured: false,
+                    modules: [
+                        {
+                            title: 'Module 1: Python for Data Analysis',
+                            subTopics: [
+                                { title: '1.1 - Introduction to NumPy and Pandas', content: 'Learn the fundamentals of these two essential libraries for numerical and data computation in Python.' }
+                            ]
+                        },
+                         {
+                            title: 'Module 2: Data Visualization',
+                            subTopics: [
+                                { title: '2.1 - Plotting with Matplotlib & Seaborn', content: 'Master the art of creating informative and beautiful charts and graphs to communicate your findings effectively.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: 'UI/UX Design Fundamentals',
+                    short_description: 'Learn the principles of creating user-friendly and beautiful digital products.',
+                    long_description: 'This course provides a solid foundation in User Interface (UI) and User Experience (UX) design. You will learn about user research, wireframing, prototyping, and visual design principles to create intuitive and engaging interfaces.',
+                    color: 'purple',
+                    icon: 'fa-pen-ruler',
+                    imageUrl: 'https://placehold.co/600x400/9F7AEA/FFFFFF?text=UI/UX',
+                    level: 'Beginner',
+                    isFeatured: false,
+                    modules: []
+                }
+            ];
+
+            // --- DOM Elements ---
+            const pages = document.querySelectorAll('.page');
+            const courseCardGrid = document.getElementById('course-card-grid');
+            const featuredCourseSection = document.getElementById('featured-course');
+            const courseDetailPage = document.getElementById('page-course-detail');
+            const mainContent = document.querySelector('main');
+
+            // --- Functions ---
+
+            const showPage = (pageId) => {
+                pages.forEach(page => page.id === `page-${pageId}` ? page.classList.add('active') : page.classList.remove('active'));
+                window.scrollTo(0, 0);
+            };
+
+            const renderHomePage = () => {
+                courseCardGrid.innerHTML = '';
+                featuredCourseSection.innerHTML = '';
+
+                const featuredCourse = coursesData.find(c => c.isFeatured);
+                if (featuredCourse) {
+                    const featuredEl = document.createElement('div');
+                    featuredEl.className = 'course-card bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row items-center cursor-pointer transform hover:scale-[1.02] transition-transform duration-300';
+                    featuredEl.dataset.courseId = featuredCourse.id;
+                    featuredEl.innerHTML = `
+                        <div class="md:w-1/2">
+                            <img src="${featuredCourse.imageUrl}" alt="${featuredCourse.title}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/FFFFFF?text=Image+Error';">
+                        </div>
+                        <div class="md:w-1/2 p-8">
+                            <span class="bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full">BEST SELLER</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-4">${featuredCourse.title}</h3>
+                            <p class="text-gray-600 mt-2 mb-4">${featuredCourse.short_description}</p>
+                            <div class="text-${featuredCourse.color}-600 font-bold text-lg">
+                                View Course &rarr;
+                            </div>
+                        </div>
+                    `;
+                    featuredCourseSection.appendChild(featuredEl);
+                }
+
+                coursesData.forEach(course => {
+                    const card = document.createElement('div');
+                    card.className = `course-card bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 cursor-pointer`;
+                    card.dataset.courseId = course.id;
+                    card.innerHTML = `
+                        <div class="p-6">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-12 h-12 bg-${course.color}-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas ${course.icon} text-2xl text-${course.color}-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-800">${course.title}</h3>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">${course.short_description}</p>
+                        </div>
+                        <div class="px-6 pb-4 text-right text-${course.color}-600 font-semibold">
+                            View Details &rarr;
+                        </div>
+                    `;
+                    courseCardGrid.appendChild(card);
+                });
+            };
+
+            const renderCourseDetail = (courseId) => {
+                const course = coursesData.find(c => c.id == courseId);
+                if (!course) return;
+
+                let modulesHtml = '<p class="text-gray-600 p-6">No modules available for this course yet.</p>';
+                if (course.modules && course.modules.length > 0) {
+                    modulesHtml = course.modules.map(module => {
+                        const subTopicsHtml = module.subTopics.map(subTopic => `
+                            <div class="sub-topic-item border-t border-gray-200">
+                                <div class="px-8 py-4 cursor-pointer flex justify-between items-center toggle-trigger hover:bg-gray-50">
+                                    <p>${subTopic.title}</p>
+                                    <i class="fas fa-chevron-down text-xs text-gray-400 icon-rotate"></i>
+                                </div>
+                                <div class="content-area">
+                                    <div class="px-10 py-6 text-gray-600 bg-white">
+                                        <p>${subTopic.content}</p>
+                                        <div class="feedback-section mt-6 pt-4 border-t border-gray-200">
+                                            <p class="text-sm font-semibold text-gray-700 mb-3">Was this helpful?</p>
+                                            <div class="flex items-center space-x-4">
+                                                <button class="feedback-btn text-gray-400 hover:text-green-500 transition" data-feedback="helpful"><i class="fas fa-thumbs-up text-xl"></i></button>
+                                                <button class="feedback-btn text-gray-400 hover:text-red-500 transition" data-feedback="not-helpful"><i class="fas fa-thumbs-down text-xl"></i></button>
+                                                <button class="feedback-btn text-gray-400 hover:text-indigo-500 transition" data-feedback="comment"><i class="fas fa-comment-dots text-xl"></i></button>
+                                            </div>
+                                            <div class="feedback-response hidden mt-3 text-sm text-green-600 font-medium"></div>
+                                            <div class="feedback-comment-box hidden mt-4">
+                                                <textarea class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" rows="3" placeholder="Any additional comments?"></textarea>
+                                                <button class="submit-comment-btn mt-2 px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition">Submit Comment</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+
+                        return `
+                            <div class="topic-item border-t border-gray-200">
+                                <div class="p-6 cursor-pointer flex justify-between items-center toggle-trigger bg-gray-50 hover:bg-gray-100">
+                                    <h4 class="font-semibold text-lg">${module.title}</h4>
+                                    <i class="fas fa-plus text-gray-500 icon-rotate"></i>
+                                </div>
+                                <div class="content-area">${subTopicsHtml}</div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                courseDetailPage.innerHTML = `
+                    <section>
+                        <button class="back-to-courses-btn mb-8 text-indigo-600 hover:text-indigo-800 font-semibold"><i class="fas fa-arrow-left mr-2"></i> Back to All Courses</button>
+                        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                            <h2 class="text-3xl font-bold text-gray-900 mb-2">${course.title}</h2>
+                            <p class="text-lg text-gray-600">${course.long_description}</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden">${modulesHtml}</div>
+                    </section>
+                `;
+                showPage('course-detail');
+            };
+
+            mainContent.addEventListener('click', function(event) {
+                const courseCard = event.target.closest('.course-card');
+                if (courseCard) {
+                    renderCourseDetail(courseCard.dataset.courseId);
+                    return;
+                }
+
+                const backButton = event.target.closest('.back-to-courses-btn');
+                if (backButton) {
+                    showPage('courses');
+                    return;
+                }
+
+                const toggleTrigger = event.target.closest('.toggle-trigger');
+                if (toggleTrigger) {
+                    const content = toggleTrigger.parentElement.querySelector('.content-area');
+                    if (content) {
+                        content.classList.toggle('open');
+                        toggleTrigger.parentElement.classList.toggle('open');
+                    }
+                    return;
+                }
+                
+                const feedbackSection = event.target.closest('.feedback-section');
+                if (!feedbackSection) return;
+
+                const feedbackBtn = event.target.closest('.feedback-btn');
+                const submitCommentBtn = event.target.closest('.submit-comment-btn');
+                const responseEl = feedbackSection.querySelector('.feedback-response');
+                const commentBox = feedbackSection.querySelector('.feedback-comment-box');
+
+                if (feedbackBtn) {
+                    if (feedbackBtn.dataset.feedback === 'comment') {
+                        commentBox.classList.toggle('hidden');
+                    } else {
+                        responseEl.textContent = 'Thank you for your feedback!';
+                        responseEl.classList.remove('hidden');
+                        commentBox.classList.add('hidden');
+                        feedbackSection.querySelectorAll('.feedback-btn').forEach(btn => {
+                            btn.disabled = true;
+                            btn.classList.add('opacity-50', 'cursor-not-allowed');
+                        });
+                    }
+                }
+
+                if (submitCommentBtn) {
+                    console.log('Comment submitted:', feedbackSection.querySelector('textarea').value);
+                    responseEl.textContent = 'Thank you for your comment!';
+                    responseEl.classList.remove('hidden');
+                    commentBox.classList.add('hidden');
+                    feedbackSection.querySelectorAll('.feedback-btn, .submit-comment-btn').forEach(btn => {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    });
+                }
+            });
+            
+            document.body.addEventListener('click', function(event) {
+                const navLink = event.target.closest('.nav-link');
+                if(navLink) {
+                    const page = navLink.dataset.page;
+                    if (page) {
+                        event.preventDefault();
+                        showPage(page);
+                        const mobileMenu = document.getElementById('mobile-menu');
+                        if(!mobileMenu.classList.contains('hidden')) {
+                             mobileMenu.classList.add('hidden');
+                        }
+                    }
+                }
+            });
+
+            // Contact Form Submission
+            const contactForm = document.getElementById('contact-form');
+            if(contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const responseEl = document.getElementById('form-response');
+                    responseEl.textContent = 'Thank you! Your message has been sent successfully.';
+                    responseEl.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                    responseEl.classList.add('bg-green-100', 'text-green-700');
+                    contactForm.reset();
+                });
+            }
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            }
+
+            renderHomePage();
+        });
+    </script>
+</body>
+</html>

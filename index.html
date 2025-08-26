@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Learning Platform</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for a smooth experience */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .content-area {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .content-area.open {
+            max-height: 2000px; /* Increased for potentially long content */
+            opacity: 1;
+        }
+        .icon-rotate {
+            transition: transform 0.3s ease-in-out;
+        }
+        .open .icon-rotate {
+            transform: rotate(180deg);
+        }
+        /* Page transition styles */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600">LearnHub</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 transition" data-page="courses">Home</a>
+                <a href="#" class="nav-link text-gray-600 hover:text-indigo-600 transition" data-page="courses">Courses</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600 transition">About</a>
+                <a href="#" class="text-gray-600 hover:text-indigo-600 transition">Contact</a>
+            </div>
+             <div class="flex items-center space-x-4">
+                 <a href="#" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Sign Up</a>
+                 <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-indigo-600 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+         <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#" class="nav-link block py-2 text-gray-600 hover:text-indigo-600" data-page="courses">Home</a>
+            <a href="#" class="nav-link block py-2 text-gray-600 hover:text-indigo-600" data-page="courses">Courses</a>
+            <a href="#" class="block py-2 text-gray-600 hover:text-indigo-600">About</a>
+            <a href="#" class="block py-2 text-gray-600 hover:text-indigo-600">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- Page 1: Courses List -->
+        <div id="page-courses" class="page active">
+            <section id="hero" class="text-center mb-16">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Unlock Your Potential</h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Explore a wide range of courses designed to help you master new skills and advance your career.</p>
+            </section>
+            <section id="courses">
+                <h2 class="text-3xl font-bold text-center mb-10">Our Courses</h2>
+                <div id="course-card-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Course cards will be dynamically inserted here -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Page 2: Course Details -->
+        <div id="page-course-detail" class="page">
+            <!-- Course detail content will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2024 LearnHub. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Data for Courses ---
+            const coursesData = [
+                {
+                    id: 1,
+                    title: 'Modern Web Development Bootcamp',
+                    short_description: 'From fundamentals to advanced full-stack development.',
+                    long_description: 'This comprehensive bootcamp covers everything you need to become a full-stack web developer. You will learn the latest technologies including HTML5, CSS3, JavaScript, React, Node.js, and more.',
+                    color: 'indigo',
+                    icon: 'fa-code',
+                    modules: [
+                        {
+                            title: 'Module 1: HTML5 & CSS3 Essentials',
+                            subTopics: [
+                                { title: '1.1 - Introduction to Web Structure', content: "This section covers the basic syntax of HTML, semantic elements, and how to structure a webpage for accessibility and SEO. We'll build a simple personal portfolio page from scratch." },
+                                { title: '1.2 - Advanced CSS & Responsive Design', content: 'Learn about Flexbox, Grid, and media queries to create layouts that adapt beautifully to any screen size, from mobile phones to desktops. We will also cover CSS variables and transitions.' }
+                            ]
+                        },
+                        {
+                            title: 'Module 2: JavaScript Fundamentals',
+                            subTopics: [
+                                { title: '2.1 - Core Concepts and DOM Manipulation', content: 'Understand variables, data types, functions, and control flow. Learn how to interact with the Document Object Model (DOM) to make your web pages dynamic and interactive.' },
+                                { title: '2.2 - Asynchronous JavaScript (AJAX)', content: 'Explore how to fetch data from APIs using Promises and async/await to build modern, data-driven web applications.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: 'Data Science with Python',
+                    short_description: 'Analyze data, create visualizations, and build machine learning models.',
+                    long_description: 'Dive into the world of data science using Python. This course will take you through the entire data science pipeline, from data cleaning and analysis with Pandas to creating stunning visualizations with Matplotlib and Seaborn, and finally, building predictive models with Scikit-learn.',
+                    color: 'teal',
+                    icon: 'fa-chart-simple',
+                    modules: [
+                        {
+                            title: 'Module 1: Python for Data Analysis',
+                            subTopics: [
+                                { title: '1.1 - Introduction to NumPy and Pandas', content: 'Learn the fundamentals of these two essential libraries for numerical and data computation in Python.' }
+                            ]
+                        },
+                         {
+                            title: 'Module 2: Data Visualization',
+                            subTopics: [
+                                { title: '2.1 - Plotting with Matplotlib & Seaborn', content: 'Master the art of creating informative and beautiful charts and graphs to communicate your findings effectively.' }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: 'UI/UX Design Fundamentals',
+                    short_description: 'Learn the principles of creating user-friendly and beautiful digital products.',
+                    long_description: 'This course provides a solid foundation in User Interface (UI) and User Experience (UX) design. You will learn about user research, wireframing, prototyping, and visual design principles to create intuitive and engaging interfaces.',
+                    color: 'purple',
+                    icon: 'fa-pen-ruler',
+                    modules: []
+                }
+            ];
+
+            // --- DOM Elements ---
+            const pages = document.querySelectorAll('.page');
+            const courseCardGrid = document.getElementById('course-card-grid');
+            const courseDetailPage = document.getElementById('page-course-detail');
+            const mainContent = document.querySelector('main');
+
+            // --- Functions ---
+
+            // Function to switch between pages
+            const showPage = (pageId) => {
+                pages.forEach(page => {
+                    if (page.id === pageId) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+                window.scrollTo(0, 0); // Scroll to top on page change
+            };
+
+            // Function to render the course cards on the main page
+            const renderCourseCards = () => {
+                courseCardGrid.innerHTML = ''; // Clear existing cards
+                coursesData.forEach(course => {
+                    const card = document.createElement('div');
+                    card.className = `course-card bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 cursor-pointer`;
+                    card.dataset.courseId = course.id;
+                    card.innerHTML = `
+                        <div class="p-6">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-12 h-12 bg-${course.color}-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas ${course.icon} text-2xl text-${course.color}-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-800">${course.title}</h3>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">${course.short_description}</p>
+                        </div>
+                        <div class="px-6 pb-4 text-right text-${course.color}-600 font-semibold">
+                            View Details &rarr;
+                        </div>
+                    `;
+                    courseCardGrid.appendChild(card);
+                });
+            };
+
+            // Function to render the details of a selected course
+            const renderCourseDetail = (courseId) => {
+                const course = coursesData.find(c => c.id == courseId);
+                if (!course) return;
+
+                let modulesHtml = '<p class="text-gray-600">No modules available for this course yet.</p>';
+                if (course.modules && course.modules.length > 0) {
+                    modulesHtml = course.modules.map(module => {
+                        const subTopicsHtml = module.subTopics.map(subTopic => `
+                            <div class="sub-topic-item border-t border-gray-200">
+                                <div class="px-8 py-4 cursor-pointer flex justify-between items-center toggle-trigger hover:bg-gray-50">
+                                    <p>${subTopic.title}</p>
+                                    <i class="fas fa-chevron-down text-xs text-gray-400 icon-rotate"></i>
+                                </div>
+                                <div class="content-area">
+                                    <div class="px-10 py-6 text-gray-600 bg-white">
+                                        <p>${subTopic.content}</p>
+                                        <!-- Feedback Section -->
+                                        <div class="feedback-section mt-6 pt-4 border-t border-gray-200">
+                                            <p class="text-sm font-semibold text-gray-700 mb-3">Was this helpful?</p>
+                                            <div class="flex items-center space-x-4">
+                                                <button class="feedback-btn text-gray-400 hover:text-green-500 transition" data-feedback="helpful">
+                                                    <i class="fas fa-thumbs-up text-xl"></i>
+                                                </button>
+                                                <button class="feedback-btn text-gray-400 hover:text-red-500 transition" data-feedback="not-helpful">
+                                                    <i class="fas fa-thumbs-down text-xl"></i>
+                                                </button>
+                                                <button class="feedback-btn text-gray-400 hover:text-indigo-500 transition" data-feedback="comment">
+                                                     <i class="fas fa-comment-dots text-xl"></i>
+                                                </button>
+                                            </div>
+                                            <div class="feedback-response hidden mt-3 text-sm text-green-600 font-medium"></div>
+                                            <div class="feedback-comment-box hidden mt-4">
+                                                <textarea class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" rows="3" placeholder="Any additional comments?"></textarea>
+                                                <button class="submit-comment-btn mt-2 px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-700 transition">Submit Comment</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+
+                        return `
+                            <div class="topic-item border-t border-gray-200">
+                                <div class="p-6 cursor-pointer flex justify-between items-center toggle-trigger bg-gray-50 hover:bg-gray-100">
+                                    <h4 class="font-semibold text-lg">${module.title}</h4>
+                                    <i class="fas fa-plus text-gray-500 icon-rotate"></i>
+                                </div>
+                                <div class="content-area">
+                                    ${subTopicsHtml}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                courseDetailPage.innerHTML = `
+                    <section>
+                        <button class="back-to-courses-btn mb-8 text-indigo-600 hover:text-indigo-800 font-semibold">
+                            <i class="fas fa-arrow-left mr-2"></i> Back to All Courses
+                        </button>
+                        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                            <h2 class="text-3xl font-bold text-gray-900 mb-2">${course.title}</h2>
+                            <p class="text-lg text-gray-600">${course.long_description}</p>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                            ${modulesHtml}
+                        </div>
+                    </section>
+                `;
+                showPage('page-course-detail');
+            };
+
+            // --- Event Listeners ---
+
+            // Use event delegation for all dynamic content
+            mainContent.addEventListener('click', function(event) {
+                // Handle clicking on a course card
+                const courseCard = event.target.closest('.course-card');
+                if (courseCard) {
+                    const courseId = courseCard.dataset.courseId;
+                    renderCourseDetail(courseId);
+                    return;
+                }
+
+                // Handle clicking the "Back to Courses" button
+                const backButton = event.target.closest('.back-to-courses-btn');
+                if (backButton) {
+                    showPage('page-courses');
+                    return;
+                }
+
+                // Handle accordion toggles on the detail page
+                const toggleTrigger = event.target.closest('.toggle-trigger');
+                if (toggleTrigger) {
+                    const parentItem = toggleTrigger.parentElement;
+                    const content = parentItem.querySelector('.content-area');
+                    if (content) {
+                        content.classList.toggle('open');
+                        parentItem.classList.toggle('open');
+                    }
+                    return;
+                }
+                
+                // --- NEW: Handle Feedback Section ---
+                const feedbackSection = event.target.closest('.feedback-section');
+                if (!feedbackSection) return;
+
+                const feedbackBtn = event.target.closest('.feedback-btn');
+                const submitCommentBtn = event.target.closest('.submit-comment-btn');
+                const responseEl = feedbackSection.querySelector('.feedback-response');
+                const commentBox = feedbackSection.querySelector('.feedback-comment-box');
+
+                if (feedbackBtn) {
+                    const feedbackType = feedbackBtn.dataset.feedback;
+                    if (feedbackType === 'comment') {
+                        commentBox.classList.toggle('hidden');
+                    } else {
+                        responseEl.textContent = 'Thank you for your feedback!';
+                        responseEl.classList.remove('hidden');
+                        commentBox.classList.add('hidden');
+                        // Disable buttons after feedback
+                        feedbackSection.querySelectorAll('.feedback-btn').forEach(btn => {
+                            btn.disabled = true;
+                            btn.classList.add('opacity-50', 'cursor-not-allowed');
+                        });
+                    }
+                }
+
+                if (submitCommentBtn) {
+                    const commentText = feedbackSection.querySelector('textarea').value;
+                    // In a real app, you would send this commentText to a server.
+                    console.log('Comment submitted:', commentText);
+                    
+                    responseEl.textContent = 'Thank you for your comment!';
+                    responseEl.classList.remove('hidden');
+                    commentBox.classList.add('hidden');
+                    // Disable all feedback after comment
+                    feedbackSection.querySelectorAll('.feedback-btn').forEach(btn => {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-50', 'cursor-not-allowed');
+                    });
+                }
+            });
+            
+            // Navigation links
+            document.body.addEventListener('click', function(event) {
+                const navLink = event.target.closest('.nav-link');
+                if(navLink && navLink.dataset.page === 'courses') {
+                    event.preventDefault();
+                    showPage('page-courses');
+                    // If mobile menu is open, close it
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if(!mobileMenu.classList.contains('hidden')) {
+                         mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // --- Initial Render ---
+            renderCourseCards();
+        });
+    </script>
+</body>
+</html>
